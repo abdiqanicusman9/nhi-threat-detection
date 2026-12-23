@@ -1,0 +1,9 @@
+{
+  "sensitive_resources": [
+    "arn:aws:s3:::norvik-payroll*",
+    "arn:aws:s3:::norvik-customers*",
+    "arn:aws:secretsmanager:*:secret:prod/*",
+    "*/vaults/kv-prod*",
+    "https://kv-prod.vault.azure.net/*"
+  ]
+}

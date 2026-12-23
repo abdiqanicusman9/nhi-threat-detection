@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nhi-threat-detection"
+version = "0.1.0"
+description = "Finds machine identities in AWS and Entra ID, scores how risky each one is, and explains why"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Abdikani Osman"}]
+dependencies = []
+
+[project.optional-dependencies]
+server = ["fastapi>=0.115", "uvicorn>=0.30", "sqlalchemy>=2.0", "psycopg[binary]>=3.2"]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+nhi = "nhi.cli:main"
+
+[tool.setuptools]
+packages = ["nhi"]
+
+[tool.setuptools.package-data]
+nhi = ["data/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,13 @@
+cidr,name,kind
+198.51.100.0/28,Production VPC Ireland,cloud
+198.51.100.16/28,Production VPC Frankfurt,cloud
+198.51.100.32/28,CI runners,cloud
+198.51.100.48/28,Azure app services,cloud
+198.51.100.64/28,Warehouse data centre,corporate
+198.51.100.80/28,New production VPC,cloud
+198.51.100.96/28,Planwise cloud,cloud
+203.0.113.0/28,Head office,corporate
+203.0.113.16/28,Company VPN,corporate
+192.0.2.0/28,VPS provider A,hosting
+192.0.2.16/28,VPS provider B,hosting
+192.0.2.32/28,Home broadband,isp

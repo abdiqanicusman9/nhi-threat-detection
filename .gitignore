@@ -1,0 +1,14 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+.env
+*.db
+# real exports and reports stay on this computer
+/logs/
+/exports/
+/report/
+/*.json
+/*.csv
