@@ -61,10 +61,14 @@ def slug(d: dict) -> str:
     return d["provider"] + "-" + (re.sub(r"[^a-z0-9]+", "-", d["name"].lower()).strip("-") or "identity")
 
 
+def saving(factor: dict) -> str:
+    return f"&minus;{factor['saves']} points" if factor["saves"] > 0 else "no change"
+
+
 def identity_page(d: dict, back: str = "") -> str:
     factors = "".join(
         f'<tr><td class="nowrap"><b>{e(f["name"])}</b>{meter(f["value"], f["name"])}</td><td class="num">{f["value"]}</td>'
-        f'<td>{"<br>".join(e(x) for x in f["reasons"])}</td><td class="num nowrap">{f"&minus;{f['saves']} points" if f["saves"] > 0 else "no change"}</td></tr>' for f in d["factors"])
+        f'<td>{"<br>".join(e(x) for x in f["reasons"])}</td><td class="num nowrap">{saving(f)}</td></tr>' for f in d["factors"])
 
     def rows(findings: list[dict]) -> str:
         out = []
